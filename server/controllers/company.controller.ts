@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 
 import { companySettingsSchema } from "../validators/challan.validator";
 import * as companyService from "../services/company.service";
-import { success, failure } from "../utils/response";
+import { success, failure } from "../utils/response.js";
 
 export async function getCompanySettings(
   _req: Request,

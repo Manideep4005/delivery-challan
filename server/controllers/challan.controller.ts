@@ -10,7 +10,7 @@ import {
   duplicateChallan,
 } from "../services/challan.service";
 
-import { success, failure } from "../utils/response";
+import { success, failure } from "../utils/response.js";
 
 export async function create(req: Request, res: Response, next: NextFunction) {
   try {

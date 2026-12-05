@@ -6,7 +6,7 @@ import { errorMiddleware } from "./middleware/error.middleware";
 import challanRoutes from "./routes/challan.routes";
 import companyRoutes from "./routes/company.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
-import { prisma } from "./config/prisma";
+import { prisma } from "./config/prisma.js";
 
 const app = express();
 

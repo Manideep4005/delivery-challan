@@ -1,4 +1,4 @@
-import { prisma } from "../config/prisma";
+import { prisma } from "../config/prisma.js";
 import type { z } from "zod";
 import { companySettingsSchema } from "../validators/challan.validator";
 
