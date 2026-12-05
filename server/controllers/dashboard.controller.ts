@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { getDashboardSummary } from "../services/dashboard.service";
+import { getDashboardSummary } from "../services/dashboard.service.js";
 
 export async function dashboardSummaryController(
   _req: Request,

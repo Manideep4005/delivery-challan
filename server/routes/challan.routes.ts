@@ -1,5 +1,5 @@
 import { Router } from "express";
-import * as controller from "../controllers/challan.controller";
+import * as controller from "../controllers/challan.controller.js";
 
 const router = Router();
 

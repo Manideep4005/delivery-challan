@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { dashboardSummaryController } from "../controllers/dashboard.controller";
+import { dashboardSummaryController } from "../controllers/dashboard.controller.js";
 
 const router = Router();
 

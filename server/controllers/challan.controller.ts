@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { challanSchema } from "../validators/challan.validator";
+import { challanSchema } from "../validators/challan.validator.js";
 
 import {
   createChallan,
@@ -8,7 +8,7 @@ import {
   updateChallan,
   deleteChallan,
   duplicateChallan,
-} from "../services/challan.service";
+} from "../services/challan.service.js";
 
 import { success, failure } from "../utils/response.js";
 

@@ -3,7 +3,7 @@ import { Router } from "express";
 import {
   getCompanySettings,
   updateCompanySettings,
-} from "../controllers/company.controller";
+} from "../controllers/company.controller.js";
 
 const router = Router();
 

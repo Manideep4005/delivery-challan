@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
 
-import { notFoundMiddleware } from "./middleware/not-found.middleware";
-import { errorMiddleware } from "./middleware/error.middleware";
-import challanRoutes from "./routes/challan.routes";
-import companyRoutes from "./routes/company.routes";
-import dashboardRoutes from "./routes/dashboard.routes";
+import { notFoundMiddleware } from "./middleware/not-found.middleware.js";
+import { errorMiddleware } from "./middleware/error.middleware.js";
+import challanRoutes from "./routes/challan.routes.js";
+import companyRoutes from "./routes/company.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
 import { prisma } from "./config/prisma.js";
 
 const app = express();

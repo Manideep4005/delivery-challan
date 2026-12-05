@@ -1,6 +1,6 @@
 import { prisma } from "../config/prisma.js";
 import type { z } from "zod";
-import { companySettingsSchema } from "../validators/challan.validator";
+import { companySettingsSchema } from "../validators/challan.validator.js";
 
 type CompanySettingsInput = z.infer<typeof companySettingsSchema>;
 

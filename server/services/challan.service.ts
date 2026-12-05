@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import type { z } from "zod";
-import { challanSchema } from "../validators/challan.validator";
+import { challanSchema } from "../validators/challan.validator.js";
 
 type ChallanInput = z.infer<typeof challanSchema>;
 
