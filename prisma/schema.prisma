@@ -1,0 +1,75 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model CompanySettings {
+  id               String   @id @default("default")
+  companyName      String   @default("AMIGO TECHNO PARK PRIVATE LIMITED")
+  operatingAs      String?  @default("Eternal Infra Tech")
+  logoUrl          String?
+  certifications   String?
+  registeredOffice String?
+  cin              String?
+  udyam            String?
+  startupIndia     String?
+  updatedAt        DateTime @updatedAt
+}
+
+model DeliveryChallan {
+  id              String   @id @default(cuid())
+  dcNumber        String
+  challanDate     DateTime
+
+  customerName    String
+  customerAddress String
+  gstNumber       String?
+
+  tankers         Tanker[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([dcNumber])
+  @@index([challanDate])
+}
+
+model Tanker {
+  id           String   @id @default(cuid())
+  challanId    String
+  tankerNumber String
+  capacityKL   Decimal  @db.Decimal(10, 2)
+  item         String   @default("STP")
+
+  challan DeliveryChallan @relation(fields: [challanId], references: [id], onDelete: Cascade)
+
+  entries      DeliveryEntry[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([challanId])
+}
+
+model DeliveryEntry {
+  id             String   @id @default(cuid())
+  tankerId       String
+
+  trips          Int
+  location       String
+  deliveryDate   DateTime
+  voucherNumbers String?
+
+  tanker Tanker @relation(fields: [tankerId], references: [id], onDelete: Cascade)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tankerId])
+}

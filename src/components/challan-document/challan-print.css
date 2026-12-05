@@ -1,0 +1,189 @@
+.challan-paper {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 14mm;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.challan-company-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 12px;
+  text-align: center;
+}
+
+.challan-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.challan-company-name h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.challan-company-name h2 {
+  margin: 3px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.challan-company-name p {
+  margin: 2px 0;
+  font-size: 9px;
+}
+
+.challan-document-title {
+  margin: 14px 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.challan-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border: 1px solid #64748b;
+  padding: 9px;
+  margin-bottom: 12px;
+}
+
+.challan-customer {
+  border: 1px solid #64748b;
+  padding: 9px;
+  margin-bottom: 14px;
+}
+
+.challan-customer h3,
+.challan-tanker-heading h3,
+.challan-grand-total h3 {
+  margin: 0 0 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.challan-customer p {
+  margin: 4px 0;
+}
+
+.challan-tanker-section {
+  margin: 14px 0;
+  break-inside: avoid;
+}
+
+.challan-tanker-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 7px;
+  background: #f1f5f9;
+  border: 1px solid #94a3b8;
+}
+
+.challan-tanker-heading h3 {
+  margin: 0;
+}
+
+.challan-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.challan-table th,
+.challan-table td {
+  border: 1px solid #64748b;
+  padding: 6px 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.challan-table th {
+  background: #e2e8f0;
+  font-weight: 800;
+}
+
+.challan-table tfoot td {
+  font-weight: 800;
+  background: #f8fafc;
+}
+
+.challan-grand-total {
+  margin-top: 18px;
+  padding: 10px;
+  border: 1.5px solid #334155;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.challan-grand-total h3 {
+  grid-column: 1 / -1;
+}
+
+.challan-signatures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 65px;
+  text-align: center;
+}
+
+.challan-signature-line {
+  height: 1px;
+  border-top: 1px solid #334155;
+  margin-bottom: 8px;
+}
+
+.challan-document-footer {
+  margin-top: 35px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  text-align: center;
+  font-size: 9px;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .challan-paper,
+  .challan-paper * {
+    visibility: visible;
+  }
+
+  .challan-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

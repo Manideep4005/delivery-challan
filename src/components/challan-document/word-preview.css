@@ -1,0 +1,61 @@
+.word-preview-page {
+  min-height: 100vh;
+  font-family: Calibri, Arial, sans-serif;
+}
+
+.word-preview-container {
+  width: 100%;
+  padding: 32px 16px 60px;
+}
+
+.word-preview-container .docx-wrapper {
+  background: #e2e8f0 !important;
+  padding: 24px 12px !important;
+}
+
+.word-preview-container .docx {
+  margin: 0 auto 24px !important;
+  background: white !important;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.14) !important;
+}
+
+.word-preview-container section.docx {
+  box-sizing: border-box;
+}
+
+.word-preview-container table {
+  border-collapse: collapse;
+}
+
+/* Browser print */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .word-preview-page,
+  .word-preview-container,
+  .word-preview-container .docx-wrapper {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .word-preview-container .docx {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
